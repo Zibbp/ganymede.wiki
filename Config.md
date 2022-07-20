@@ -1,6 +1,23 @@
-# Application Settings
+## Config Options
 
-## Options
+Any changes made directly to the `config.json` file requires a restart of the container. Config changes that are made available in the frontend do not require a container restart.
+
+### Config Values
+
+These values are can only be modified by editing the `config.json` file and restarting the container afterwards. For config values that can be modified in the frontend checkout the below sections.
+
+`debug` Type: `boolean` Default: `false` Description: If debug logging is enabled.
+
+`live_check_interval` Type: `int` Default: `5` Description: Interval in minutes to check if watched channels are live. Can be between 1 and 59 minutes.
+
+`active_queue_items` Type: `int` Default: `2` Description: Max number of active queue items. Any more than the number are placed on a hold until a slot is free. Recommended is two `2` to avoid Twitch rate limiting. 
+
+`db_seeded` Type: `bool` Default: `false` Description: Whether the database is seeded. This creates the initial admin user account.
+
+
+## Application Settings
+
+These values can be modified in the frontend and do not require a container restart.
 
 #### Registration Enabled
 

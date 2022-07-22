@@ -2,6 +2,8 @@
 
 Any changes made directly to the `config.json` file requires a restart of the container. Config changes that are made available in the frontend do not require a container restart.
 
+Need the default values? Take a look at the [code](https://github.com/Zibbp/ganymede/blob/master/internal/config/config.go#L45).
+
 ### Config Values
 
 These values are can only be modified by editing the `config.json` file and restarting the container afterwards. For config values that can be modified in the frontend checkout the below sections.

@@ -10,7 +10,7 @@ These values are can only be modified by editing the `config.json` file and rest
 
 `debug` Type: `boolean` Default: `false` Description: If debug logging is enabled.
 
-`live_check_interval` Type: `int` Default: `5` Description: Interval in minutes to check if watched channels are live. Can be between 1 and 59 minutes.
+`live_check_interval_seconds` Type: `int` Default: `300` Description: Interval in seconds to check if watched channels are live.
 
 `active_queue_items` Type: `int` Default: `2` Description: Max number of active queue items. Any more than the number are placed on a hold until a slot is free. Recommended is two `2` to avoid Twitch rate limiting. 
 

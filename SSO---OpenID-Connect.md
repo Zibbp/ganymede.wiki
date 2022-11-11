@@ -21,7 +21,7 @@ Within your OAuth provider groups can be assigned to users that will map to Gany
     1. `OAUTH_PROVIDER_URL`: URL to OAuth resident provider. Often called "OpenID Configuration Issuer".
     2. `OAUTH_CLIENT_ID`: OAuth ClientID.
     3. `OAUTH_CLIENT_SECRET`: OAuth Client Secret.
-    4. `OAUTH_CALLBACK_URL`: URL to callback route, point this to where your Ganymede API is hosted. Ensure to set this in your OAuth provider as well. Examples: `http://localhost:4000/api/v1/auth/oauth/callback` `https://api.ganymede.net/api/v1/auth/oauth/callback`
+    4. `OAUTH_REDIRECT_URL`: URL to callback route, point this to where your Ganymede API is hosted. Ensure to set this in your OAuth provider as well. Examples: `http://localhost:4000/api/v1/auth/oauth/callback` `https://api.ganymede.net/api/v1/auth/oauth/callback`
 3. Bring the stack up `docker-compose up`.
 
 ## Troubleshooting

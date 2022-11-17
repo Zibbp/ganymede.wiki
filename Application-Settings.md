@@ -55,3 +55,10 @@ Chat render parameters can be altered. Similar to the ffmpeg parameters **do not
 * The only font installed in the container is `Inter`, the same as Twitch's font.
 * The chat looks best setting the height to your display's height. 
 * I suggest downloading the desktop version of [TwitchDownloader](https://github.com/lay295/TwitchDownloader) and fine tuning your parameters there.
+
+#### Streamlink Live Archive Arguments
+
+Streamlink arguments for **live archive / live streams** only can be modified. See the [Twitch page](https://streamlink.github.io/_man.html#twitch) in Streamlink's documentation for specific arguments.
+
+##### Notes
+**2022/11/17** - Twitch has re-enabled embedding ads into the HLS playlists. For now, I highly advice **not** to include `--twitch-disable-ads` as this will cut out the "commerical in progress" screen resulting in a short video causing the video and chat to by out of sync. See https://github.com/Zibbp/ganymede/issues/57 for more information.

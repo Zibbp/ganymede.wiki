@@ -4,7 +4,7 @@ Any changes made directly to the `config.json` file requires a restart of the co
 
 Need the default values? Take a look at the [code](https://github.com/Zibbp/ganymede/blob/master/internal/config/config.go#L45).
 
-### Config Values
+# Config Values
 
 These values are can only be modified by editing the `config.json` file and restarting the container afterwards. For config values that can be modified in the frontend checkout the below sections.
 
@@ -17,19 +17,19 @@ These values are can only be modified by editing the `config.json` file and rest
 `db_seeded` Type: `bool` Default: `false` Description: Whether the database is seeded. This creates the initial admin user account.
 
 
-## Application Settings
+# Application Settings
 
 These values can be modified in the frontend and do not require a container restart.
 
-#### Registration Enabled
+### Registration Enabled
 
 Whether registration is enabled on the server.
 
-#### Webhook URL
+### Webhook URL
 
 A webhook URL to receive success and error notifications. The webhook being sent follows a "standard" webhook specification sending an HTTP POST request with two data fields of `username` and `content`.
 
-#### Video Convert FFmpeg Parameters
+### Video Convert FFmpeg Parameters
 
 After the VOD video is downloaded for both a VOD and livestream, optional ffmpeg parameters can be supplied to post process the video. When editing the ffmpeg parameters **do not** supply the input and output portion of the ffmpeg command, only the "middle" parameters. All parameters must be separated by a space like a normal ffmpeg command.
 
@@ -47,7 +47,7 @@ Setting a CRF quality parameter.
 * If you care about archiving VODs and preserving quality I would not use any quality altering parameters as the streamer's OBS already destroys the video quality.
 * If you really want to compress the video file I would use AV1 as codec support is [growing](https://caniuse.com/av1), do note this will take a significant amount of time using CPU only.
 
-#### Chat Render Parameters
+### Chat Render Parameters
 
 Chat render parameters can be altered. Similar to the ffmpeg parameters **do not** supply any input or output portions, only the arguments. Reference the [TwitchDownloaderCLI Docs](https://github.com/lay295/TwitchDownloader/tree/master/TwitchDownloaderCLI#arguments-for-mode-chatrender) for all available chat render params.
 
@@ -56,15 +56,25 @@ Chat render parameters can be altered. Similar to the ffmpeg parameters **do not
 * The chat looks best setting the height to your display's height. 
 * I suggest downloading the desktop version of [TwitchDownloader](https://github.com/lay295/TwitchDownloader) and fine tuning your parameters there.
 
-### Streamlink Live Archive Arguments
+### Streamlink Arguments
 
-Streamlink arguments for **live archive / live streams** only can be modified. See the [Twitch page](https://streamlink.github.io/_man.html#twitch) in Streamlink's documentation for specific arguments.
+Streamlink arguments for **live archive / live streams** can be modified. See the [Twitch page](https://streamlink.github.io/_man.html#twitch) in Streamlink's documentation for specific arguments.
 
-##### Notes
-**2022/11/17** - Twitch has re-enabled embedding ads into the HLS playlists. For now, I highly recommend **not** to include `--twitch-disable-ads` as this will cut out the "commerical in progress" segments resulting in a short video causing the video and chat to by out of sync. See https://github.com/Zibbp/ganymede/issues/57 for more information.
+Arguments must be comma `,` separated.
 
-### Twitch User Access Token
+**Good**
+```
+--force-progress,--force,--twitch-low-latency,--twitch-disable-hosting
+```
+**Bad**
+```
+--force-progress --force --twitch-low-latency --twitch-disable-hosting
+```
 
-Due to the above notes, users can now  provide a user access token for streamlink to fetch ad-free HLS playlists. Note, this requires you to have Twitch Turbo or be subbed to the streamers to receive an ad-free playlist. If you are neither then it is of no benefit to supply this token.
+#### Notes
+**2022/11/18** - Twitch has re-enabled embedding ads into the HLS playlists. For now, I highly recommend **not** to include `--twitch-disable-ads` as this will cut out the "commerical in progress" segments resulting in a short video causing the video and chat to by out of sync. See https://github.com/Zibbp/ganymede/issues/57 for more information.
 
-Visit the Streamlink [Twitch Authentication](https://streamlink.github.io/cli/plugins/twitch.html#authentication) page for information on how to retrieve the user access token.
+To help combat this issue, you can supply your Twitch Access Token which can be found following Streamlink's [Twitch Authentication documentation](https://streamlink.github.io/cli/plugins/twitch.html#authentication). The authentication token is then used in an argument such as below.
+```
+--force-progress,--force,--twitch-low-latency,--twitch-disable-hosting,--twitch-api-header=Authorization=OAuth abcdefghijklmnopqrstuvwxyz0123
+```

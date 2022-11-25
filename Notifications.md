@@ -1,4 +1,4 @@
-Release v1.1.1 includes support for better notifications. The previous single webhook url in `config.json` will be migrated over to the new standard once your container is upated.
+Release [v1.1.1](https://github.com/Zibbp/ganymede/releases/tag/v1.1.1) includes support for better notifications. The previous single webhook url in `config.json` will be migrated over to the new standard once your container is upated.
 
 ## Information
 

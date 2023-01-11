@@ -31,7 +31,7 @@ A manual task for applying the current storage templates to existing files can b
 
 Some notes about this task:
 
-* May not work if you have custom files or manually imported videos. If you kept the file scheme as Ganymede videos you should be OK.
+* May not work if you have custom files or manually imported videos. If you kept the file scheme while manually adding videos as Ganymede videos you should be OK.
 * The task will loop through each video in the database, attempting to rename each file.
   * The first rename attempt uses the video path. If that fails then that video is skipped and logged to the console.
   * If renames error **after** the video path, the video is **not skipped**. Any errors are logged to the console and you should fix them manually.

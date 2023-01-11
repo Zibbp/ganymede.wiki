@@ -17,7 +17,9 @@ These values are can only be modified by editing the `config.json` file and rest
 `db_seeded` Type: `bool` Default: `false` Description: Whether the database is seeded. This creates the initial admin user account.
 
 
-# Application Settings
+# Application Settings (Admin / Settings)
+
+## Core
 
 These values can be modified in the frontend and do not require a container restart.
 
@@ -25,9 +27,25 @@ These values can be modified in the frontend and do not require a container rest
 
 Whether registration is enabled on the server.
 
-### Webhook URL
+### Notification Settings
 
-A webhook URL to receive success and error notifications. The webhook being sent follows a "standard" webhook specification sending an HTTP POST request with two data fields of `username` and `content`.
+Open the notification settings by clicking the "Notification Settings" button.
+
+Four webhook notifications are available video archive success, live archive success, is live, and error. Each of these notifications accepts different webhook urls and templating. Available template variables can be found below each input.
+
+## Archive
+
+### Convert to HLS
+
+Optionally the archived mp4 can be converted to a HLS playlist. This benefits load times if you are publicly hosting Ganymede. Stick to having this disabled if you only use Ganymede locally or do not care about the remote load times.
+
+### Storage Templates
+
+Open the storage template settings by clicking the "Storage Template Settings" button.
+
+Visit the dedicated [Storage Templates and Migration](https://github.com/Zibbp/ganymede/wiki/Storage-Templates-and-Migration) document for more information.
+
+## Video
 
 ### Video Convert FFmpeg Parameters
 
@@ -46,15 +64,6 @@ Setting a CRF quality parameter.
 * H265 is not supported by many browsers (at the time of writing). https://caniuse.com/hevc
 * If you care about archiving VODs and preserving quality I would not use any quality altering parameters as the streamer's OBS already destroys the video quality.
 * If you really want to compress the video file I would use AV1 as codec support is [growing](https://caniuse.com/av1), do note this will take a significant amount of time using CPU only.
-
-### Chat Render Parameters
-
-Chat render parameters can be altered. Similar to the ffmpeg parameters **do not** supply any input or output portions, only the arguments. Reference the [TwitchDownloaderCLI Docs](https://github.com/lay295/TwitchDownloader/tree/master/TwitchDownloaderCLI#arguments-for-mode-chatrender) for all available chat render params.
-
-##### Notes
-* The only font installed in the container is `Inter`, the same as Twitch's font.
-* The chat looks best setting the height to your display's height. 
-* I suggest downloading the desktop version of [TwitchDownloader](https://github.com/lay295/TwitchDownloader) and fine tuning your parameters there.
 
 ### Streamlink Arguments
 
@@ -78,3 +87,15 @@ To help combat this issue, you can supply your Twitch Access Token which can be 
 ```
 --force-progress,--force,--twitch-low-latency,--twitch-disable-hosting,--twitch-api-header=Authorization=OAuth abcdefghijklmnopqrstuvwxyz0123
 ```
+
+## Chat
+
+### Chat Render Parameters
+
+Chat render parameters can be altered. Similar to the ffmpeg parameters **do not** supply any input or output portions, only the arguments. Reference the [TwitchDownloaderCLI Docs](https://github.com/lay295/TwitchDownloader/tree/master/TwitchDownloaderCLI#arguments-for-mode-chatrender) for all available chat render params.
+
+##### Notes
+* The only font installed in the container is `Inter`, the same as Twitch's font.
+* The chat looks best setting the height to your display's height. 
+* I suggest downloading the desktop version of [TwitchDownloader](https://github.com/lay295/TwitchDownloader) and fine tuning your parameters there.
+

@@ -21,6 +21,10 @@ The available variables for the folder and file templates are:
 // 123456789-92e1ab28-912a-11ed-abfa-0242ac110002
 ```
 ```js
+{{date}}-{{id}}-{{type}}-{{uuid}}
+// 2022-01-10-123456789-archive-92e1ab28-912a-11ed-abfa-0242ac110002
+```
+```js
 {{date}}-{{title}}-{{type}}-{{id}}-{{uuid}}
 // 2022-01-10-File_Safe_Title-archive-123456789-92e1ab28-912a-11ed-abfa-0242ac110002
 ```

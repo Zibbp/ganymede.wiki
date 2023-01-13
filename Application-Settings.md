@@ -59,6 +59,10 @@ document.cookie.split("; ").find(item=>item.startsWith("auth-token="))?.split("=
 ```
 5. Copy the string **without** the quotes (') and enter into Ganymede.
 
+##### Notes
+
+If the video download fails with a log error of "no playable streams found on this URL" it means your token is invalid.
+
 ### Streamlink Arguments
 
 Streamlink arguments for **live archive / live streams** can be modified. See the [Twitch page](https://streamlink.github.io/_man.html#twitch) in Streamlink's documentation for specific arguments.

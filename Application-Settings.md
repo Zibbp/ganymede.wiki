@@ -47,23 +47,17 @@ Visit the dedicated [Storage Templates and Migration](https://github.com/Zibbp/g
 
 ## Video
 
-### Video Convert FFmpeg Parameters
+### Twitch Token
+Optionally supply your Twitch token to download subscriber only videos if you are a subscriber. For information about how to obtain your token read the [Streamlink documentation](https://streamlink.github.io/cli/plugins/twitch.html#authentication) or follow below. 
 
-After the VOD video is downloaded for both a VOD and livestream, optional ffmpeg parameters can be supplied to post process the video. When editing the ffmpeg parameters **do not** supply the input and output portion of the ffmpeg command, only the "middle" parameters. All parameters must be separated by a space like a normal ffmpeg command.
-
-##### Example ffmpeg params
-
-Setting a CRF quality parameter.
+1. Open Twitch
+2. Open the browser developer console with `Ctrl` + `Shift` + `I`
+3. Click the "console" tab at the top.
+4. Paste the following into the bottom input section and press enter.
+```js
+document.cookie.split("; ").find(item=>item.startsWith("auth-token="))?.split("=")[1]
 ```
--c:v libx264 -crf 25 -c:a copy
-```
-
-##### Notes
-* GPU support is not included (submit a PR if that is something you need).
-* Modifying the ffmpeg params will significantly increase the processing time of a VOD.
-* H265 is not supported by many browsers (at the time of writing). https://caniuse.com/hevc
-* If you care about archiving VODs and preserving quality I would not use any quality altering parameters as the streamer's OBS already destroys the video quality.
-* If you really want to compress the video file I would use AV1 as codec support is [growing](https://caniuse.com/av1), do note this will take a significant amount of time using CPU only.
+5. Copy the string **without** the quotes (') and enter into Ganymede.
 
 ### Streamlink Arguments
 
@@ -87,6 +81,24 @@ To help combat this issue, you can supply your Twitch Access Token which can be 
 ```
 --force-progress,--force,--twitch-low-latency,--twitch-disable-hosting,--twitch-api-header=Authorization=OAuth abcdefghijklmnopqrstuvwxyz0123
 ```
+
+### Video Convert FFmpeg Parameters
+
+After the VOD video is downloaded for both a VOD and livestream, optional ffmpeg parameters can be supplied to post process the video. When editing the ffmpeg parameters **do not** supply the input and output portion of the ffmpeg command, only the "middle" parameters. All parameters must be separated by a space like a normal ffmpeg command.
+
+##### Example ffmpeg params
+
+Setting a CRF quality parameter.
+```
+-c:v libx264 -crf 25 -c:a copy
+```
+
+##### Notes
+* GPU support is not included (submit a PR if that is something you need).
+* Modifying the ffmpeg params will significantly increase the processing time of a VOD.
+* H265 is not supported by many browsers (at the time of writing). https://caniuse.com/hevc
+* If you care about archiving VODs and preserving quality I would not use any quality altering parameters as the streamer's OBS already destroys the video quality.
+* If you really want to compress the video file I would use AV1 as codec support is [growing](https://caniuse.com/av1), do note this will take a significant amount of time using CPU only.
 
 ## Chat
 

@@ -9,7 +9,7 @@ Channels can be watched for new videos that are not in Ganymede. This is configu
 - Highlights
 - Uploads
 
-An optional toggle is also available to archive subscriber-only videos if you supply a Twitch token.
+An optional toggle is also available to archive subscriber-only videos if a Twitch token is supplied.
 
 ### Advanced
 #### Categories

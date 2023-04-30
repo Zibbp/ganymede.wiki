@@ -8,6 +8,7 @@ Videos can be automatically deleted after a period of time on a per-channel basi
 
 ## Information
 
+- Disabled by default for all channels
 - Video files are deleted when a video is pruned
 - Videos can be _locked_ to prevent deletion. Edit a video in _Admin > Videos_ to enable this option, or use the video menu to lock/unlock a video
 - The prune job runs every day at 01:00, optionally it can be ran manually in _Admin > Tasks_

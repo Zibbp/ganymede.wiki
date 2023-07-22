@@ -48,7 +48,7 @@ Visit the dedicated [Storage Templates and Migration](https://github.com/Zibbp/g
 ## Video
 
 ### Twitch Token
-Optionally supply your Twitch token to download subscriber only videos if you are a subscriber. For information about how to obtain your token read the [Streamlink documentation](https://streamlink.github.io/cli/plugins/twitch.html#authentication) or follow below. 
+Optionally supply your Twitch token to download subscriber only videos if you are a subscriber and ad-free livestreams. For information about how to obtain your token read the [Streamlink documentation](https://streamlink.github.io/cli/plugins/twitch.html#authentication) or follow below. 
 
 1. Open Twitch
 2. Open the browser developer console with `Ctrl` + `Shift` + `I`
@@ -78,13 +78,12 @@ Arguments must be comma `,` separated.
 --force-progress --force --twitch-low-latency --twitch-disable-hosting
 ```
 
-#### Notes
-**2022/11/18** - Twitch has re-enabled embedding ads into the HLS playlists. For now, I highly recommend **not** to include `--twitch-disable-ads` as this will cut out the "commerical in progress" segments resulting in a short video causing the video and chat to by out of sync. See https://github.com/Zibbp/ganymede/issues/57 for more information.
+### Proxy Settings
 
-To help combat this issue, you can supply your Twitch Access Token which can be found following Streamlink's [Twitch Authentication documentation](https://streamlink.github.io/cli/plugins/twitch.html#authentication). The authentication token is then used in an argument such as below.
-```
---force-progress,--force,--twitch-low-latency,--twitch-disable-hosting,--twitch-api-header=Authorization=OAuth abcdefghijklmnopqrstuvwxyz0123
-```
+The proxy feature can be enabled which proxies the M3U8 playlist through a country that does not have Twitch ADs. This may not work 100% of the time and is dependent on the server to be online, use at your own risk. Two proxy providers are provided by default. When beginning a livestream archive, the proxy providers are checked one at a time until a working one is found. If no working proxy providers are available, the archive will fallback to the normal Twitch stream. Channels can be whitelisted from this feature. If you're a subscriber to a channel (or have Turbo), input your Twitch token and whitelist the channels.
+
+If you would like to host your own proxy, see https://github.com/AlyoshaVasilieva/luminous-ttv
+
 
 ### Video Convert FFmpeg Parameters
 

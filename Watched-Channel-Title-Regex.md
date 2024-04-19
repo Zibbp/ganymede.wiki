@@ -5,8 +5,8 @@ Available in v2.3.0 is the ability to filter if a channel's live stream or video
 1. Navigate to or create a watched channel at Admin > Watched Channels
 2. Edit the entry and click the plus button next to "Title Regex" under "Advanced"
 3. Enter your regex (see examples below). Optionally check the settings:
-  1. `negative` - invert the match, meaning you **do not** want the regex
-  2. `apply to video downloads` - Apply the regex to video downloads. By default the regex is only applied to live streams. If this is checked then it will not be used for live streams. You need to make two regexes if you want to apply to both live stream and videos.
+   1. `negative` - invert the match, meaning you **do not** want the regex
+   2. `apply to video downloads` - Apply the regex to video downloads. By default the regex is only applied to live streams. If this is checked then it will not be used for live streams. You need to make two regexes if you want to apply to both live stream and videos.
 4. Click "update watched channel"
 
 ## Info

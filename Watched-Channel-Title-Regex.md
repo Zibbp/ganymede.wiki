@@ -27,8 +27,12 @@ Options: `negative: enabled`
 
 ![rerun_regex](https://github.com/Zibbp/ganymede/assets/21207065/6f8f3967-42f5-44bc-9a94-5820d32a7ae1)
 
+The regex can be more strict, ensuring the text is enclosed in brackets like "[RERUN]"
 
-### Archive only videos that are have a World of Warcraft related title
+Regex: `(?i:\[ ?rerun ?\])`
+
+
+### Archive only videos that are have a World of Warcraft related title (match by string)
 Regex: `(?i:WoW|Warcraft|World of Warcraft)`
 
 Options: `apply to video downloads: enabled`

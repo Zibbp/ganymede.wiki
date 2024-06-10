@@ -4,6 +4,8 @@ Ganymede supports reverse proxying the various services. The recommended way is 
 
 # Required Steps
 
-If you are using a reverse proxy, make sure to update the ENV variables `FRONTEND_HOST`, `NUXT_PUBLIC_API_URL`, `NUXT_PUBLIC_CDN_URL` with the domain hosts.
+If you are using a reverse proxy, make sure to update the ENV variables `FRONTEND_HOST`, `API_URL`, and `CND_URL` with the domain hosts.
 
 The `COOKIE_DOMAIN` API Env variable will need to be set to the base Ganymede domain. Example: `ganymede.domain.net`. Failure or incorrect setup of this env variable will result in the authentication cookies not being set.
+
+Make sure `API_URL` environment variable configured on the frontend container can be reached from within the container. If it's localhost the container can't reach that.

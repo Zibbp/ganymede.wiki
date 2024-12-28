@@ -5,12 +5,14 @@ Channels are checked for videos, live streams, and clips on a periodic basis. To
 ## Live Streams
 Channels can be watched for live streams and archived as the streams are broadcasted.
 
+Visit Admin > Settings for additional settings applied to live streams such as supplying your Twitch token for ad-free streams or using a proxy.
+
 ![{A0D23913-AFF3-427D-8293-A0580C4F840A}](https://github.com/user-attachments/assets/6d901f2e-7b05-4434-b039-e1e93ac69144)
 
 
 ## Channel Videos
 Channels can be watched for new videos that are not in Ganymede. This is configurable allowing the archiving of:
-- Archive (past live streams)
+- Archives (past live streams)
 - Highlights
 - Uploads
 

@@ -13,7 +13,7 @@ Enabling OAuth does not disable "local" authentication. The initial admin accoun
 - Ganymede roles can be applied externally by adding a group to the user within your OAuth provider (see below).
 
 ## Roles / Groups
-Within your OAuth provider groups can be assigned to users that will map to Ganymede roles. The groups are `ganymede-admin`, `ganymede-editor`, `ganymede-archiver`, and `ganymede-user`. If no group is present during initial OAuth login then it will default to "user".
+Within your OAuth provider groups can be assigned to users that will map to Ganymede roles. The groups are `ganymede-admin`, `ganymede-editor`, `ganymede-archiver`, and `ganymede-user`. Alternatively it can be in the format of `ganymede_<group>`. If no group is present during initial OAuth login then it will default to "user".
 
 ## Enabling SSO / OIDC
 1. Enable OAuth in `/data/config.json` by setting `oauth_enabled` to `true`.
